@@ -1,0 +1,20 @@
+{
+  "path": "src/features/quizzes/quizzes.results.service.js",
+  "name": "quizzes.results.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 262,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 11,
+    "imports": [
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "getQuizAttemptsReport"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\n\r\nexport async function getQuizAttemptsReport() {\r\n  const { data, error } = await supabase.rpc(\r\n    'get_test_attempts_report_secure'\r\n  )\r\n\r\n  if (error) throw error\r\n\r\n  return Array.isArray(data) ? data : []\r\n}"
+}

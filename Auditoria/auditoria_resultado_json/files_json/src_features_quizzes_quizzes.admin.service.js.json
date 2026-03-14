@@ -1,0 +1,26 @@
+{
+  "path": "src/features/quizzes/quizzes.admin.service.js",
+  "name": "quizzes.admin.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 3749,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 118,
+    "imports": [
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "getAllEncounterTests",
+      "mapTestRow",
+      "normalizeBoolean",
+      "normalizeInteger",
+      "normalizeNumeric",
+      "normalizeText",
+      "updateEncounterTest"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\n\r\nfunction normalizeBoolean(value) {\r\n  return Boolean(value)\r\n}\r\n\r\nfunction normalizeInteger(value, fieldName) {\r\n  const parsed = Number(value)\r\n\r\n  if (!Number.isInteger(parsed) || parsed < 1) {\r\n    throw new Error(`${fieldName} no válido`)\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeNumeric(value, fieldName) {\r\n  const parsed = Number(value)\r\n\r\n  if (Number.isNaN(parsed) || parsed < 0) {\r\n    throw new Error(`${fieldName} no válido`)\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeText(value) {\r\n  return String(value || '').trim()\r\n}\r\n\r\nfunction mapTestRow(row) {\r\n  return {\r\n    test_id: row.test_id,\r\n    id: row.test_id,\r\n    encounter_id: row.encounter_id,\r\n    encounter_title: row.encounter_title || '',\r\n    title: row.title || '',\r\n    description: row.description || '',\r\n    is_published: Boolean(row.is_published),\r\n    has_password: Boolean(row.has_password),\r\n    allowed_attempts: Number(row.allowed_attempts || 1),\r\n    time_limit_minutes: Number(row.time_limit_minutes || 20),\r\n    question_count: Number(row.question_count || 0),\r\n    question_pool_size: Number(row.question_pool_size || 0),\r\n    shuffle_questions: Boolean(row.shuffle_questions),\r\n    shuffle_options: Boolean(row.shuffle_options),\r\n    show_result_summary: Boolean(row.show_result_summary),\r\n    show_correct_answers: Boolean(row.show_correct_answers),\r\n    max_score: Number(row.max_score || 0),\r\n    created_at: row.created_at || null,\r\n    updated_at: row.updated_at || null,\r\n  }\r\n}\r\n\r\nexport async function getAllEncounterTests() {\r\n  const { data, error } = await supabase.rpc('admin_list_tests_secure')\r\n\r\n  if (error) throw error\r\n\r\n  return Array.isArray(data) ? data.map(mapTestRow) : []\r\n}\r\n\r\nexport async function updateEncounterTest(testId, payload) {\r\n  const parsedTestId = Number(testId)\r\n\r\n  if (!Number.isInteger(parsedTestId) || parsedTestId <= 0) {\r\n    throw new Error('ID de test no válido')\r\n  }\r\n\r\n  const accessPassword = normalizeText(payload.access_password)\r\n  const replacePassword = accessPassword.length > 0\r\n  const clearPassword =\r\n    normalizeBoolean(payload.clear_password) && !replacePassword\r\n\r\n  const rpcPayload = {\r\n    p_test_id: parsedTestId,\r\n    p_title: normalizeText(payload.title),\r\n    p_description: normalizeText(payload.description) || null,\r\n    p_is_published: normalizeBoolean(payload.is_published),\r\n    p_access_password: replacePassword ? accessPassword : null,\r\n    p_replace_password: replacePassword,\r\n    p_clear_password: clearPassword,\r\n    p_allowed_attempts: normalizeInteger(\r\n      payload.allowed_attempts,\r\n      'Intentos permitidos'\r\n    ),\r\n    p_time_limit_minutes: normalizeInteger(\r\n      payload.time_limit_minutes,\r\n      'Tiempo límite'\r\n    ),\r\n    p_question_count: normalizeInteger(\r\n      payload.question_count,\r\n      'Cantidad de preguntas'\r\n    ),\r\n    p_question_pool_size: normalizeInteger(\r\n      payload.question_pool_size || payload.question_count,\r\n      'Banco de preguntas'\r\n    ),\r\n    p_shuffle_questions: normalizeBoolean(payload.shuffle_questions),\r\n    p_shuffle_options: normalizeBoolean(payload.shuffle_options),\r\n    p_show_result_summary: normalizeBoolean(payload.show_result_summary),\r\n    p_show_correct_answers: normalizeBoolean(payload.show_correct_answers),\r\n    p_max_score: normalizeNumeric(payload.max_score, 'Puntaje máximo'),\r\n  }\r\n\r\n  const { error } = await supabase.rpc('admin_update_test_secure', rpcPayload)\r\n\r\n  if (error) throw error\r\n\r\n  const tests = await getAllEncounterTests()\r\n  const updated = tests.find((item) => item.test_id === parsedTestId) || null\r\n\r\n  if (!updated) {\r\n    throw new Error('No se pudo recuperar el test actualizado')\r\n  }\r\n\r\n  return updated\r\n}"
+}

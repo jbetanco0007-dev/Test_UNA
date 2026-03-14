@@ -1,0 +1,18 @@
+{
+  "path": "src/components/ui/Input.jsx",
+  "name": "Input.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 558,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 20,
+    "imports": [],
+    "discovered_symbols": [
+      "Input"
+    ]
+  },
+  "content": "function Input({ label, error, className = '', ...props }) {\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      {label && (\r\n        <label className=\"block text-sm font-medium text-slate-300\">\r\n          {label}\r\n        </label>\r\n      )}\r\n\r\n      <input\r\n        className={`w-full rounded-2xl border border-slate-700 bg-[#0a0c10] px-4 py-3 text-white outline-none transition focus:border-blue-500 ${className}`}\r\n        {...props}\r\n      />\r\n\r\n      {error && <p className=\"text-sm text-red-400\">{error}</p>}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default Input"
+}

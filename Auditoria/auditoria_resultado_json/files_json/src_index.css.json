@@ -1,0 +1,14 @@
+{
+  "path": "src/index.css",
+  "name": "index.css",
+  "extension": ".css",
+  "language": "css",
+  "size_bytes": 215,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "css",
+    "lines": 17
+  },
+  "content": "@import \"tailwindcss\";\n\n* {\n  box-sizing: border-box;\n}\n\nhtml, body, #root {\n  margin: 0;\n  min-height: 100%;\n  width: 100%;\n}\n\nbody {\n  font-family: Arial, sans-serif;\n  background-color: #0a0c10;\n  color: white;\n}"
+}

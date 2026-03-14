@@ -1,0 +1,32 @@
+{
+  "path": "src/features/quizzes/quizzes.questions.service.js",
+  "name": "quizzes.questions.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 5326,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 181,
+    "imports": [
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "createTestQuestion",
+      "getTestQuestions",
+      "mapQuestionRow",
+      "normalizeBoolean",
+      "normalizeCorrectOption",
+      "normalizeOptionalText",
+      "normalizeQuestionId",
+      "normalizeQuestionOrder",
+      "normalizeTestId",
+      "normalizeText",
+      "setTestQuestionActive",
+      "updateTestQuestion",
+      "validateQuestionPayload"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\n\r\nfunction normalizeTestId(testId) {\r\n  const parsed = Number(testId)\r\n\r\n  if (!Number.isInteger(parsed) || parsed <= 0) {\r\n    throw new Error('ID de test no válido')\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeQuestionId(questionId) {\r\n  const parsed = Number(questionId)\r\n\r\n  if (!Number.isInteger(parsed) || parsed <= 0) {\r\n    throw new Error('ID de pregunta no válido')\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeText(value) {\r\n  return String(value || '').trim()\r\n}\r\n\r\nfunction normalizeOptionalText(value) {\r\n  const normalized = normalizeText(value)\r\n  return normalized || null\r\n}\r\n\r\nfunction normalizeBoolean(value) {\r\n  return Boolean(value)\r\n}\r\n\r\nfunction normalizeQuestionOrder(value) {\r\n  if (value === undefined || value === null || String(value).trim() === '') {\r\n    return null\r\n  }\r\n\r\n  const parsed = Number(value)\r\n\r\n  if (!Number.isInteger(parsed) || parsed <= 0) {\r\n    throw new Error('Orden de pregunta no válido')\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeCorrectOption(value) {\r\n  const normalized = String(value || '').trim().toUpperCase()\r\n\r\n  if (!['A', 'B', 'C', 'D'].includes(normalized)) {\r\n    throw new Error('Opción correcta no válida')\r\n  }\r\n\r\n  return normalized\r\n}\r\n\r\nfunction validateQuestionPayload(payload) {\r\n  const questionText = normalizeText(payload.question_text)\r\n  const optionA = normalizeText(payload.option_a)\r\n  const optionB = normalizeText(payload.option_b)\r\n  const optionC = normalizeText(payload.option_c)\r\n  const optionD = normalizeText(payload.option_d)\r\n\r\n  if (!questionText) {\r\n    throw new Error('El texto de la pregunta es obligatorio')\r\n  }\r\n\r\n  if (!optionA || !optionB || !optionC || !optionD) {\r\n    throw new Error('Todas las opciones de respuesta son obligatorias')\r\n  }\r\n\r\n  return {\r\n    question_text: questionText,\r\n    option_a: optionA,\r\n    option_b: optionB,\r\n    option_c: optionC,\r\n    option_d: optionD,\r\n    correct_option: normalizeCorrectOption(payload.correct_option),\r\n    question_order: normalizeQuestionOrder(payload.question_order),\r\n    explanation: normalizeOptionalText(payload.explanation),\r\n    is_active:\r\n      payload.is_active === undefined ? true : normalizeBoolean(payload.is_active),\r\n  }\r\n}\r\n\r\nfunction mapQuestionRow(row) {\r\n  return {\r\n    question_id: row.question_id,\r\n    id: row.question_id,\r\n    test_id: row.test_id,\r\n    question_order: row.question_order,\r\n    question_text: row.question_text || '',\r\n    option_a: row.option_a || '',\r\n    option_b: row.option_b || '',\r\n    option_c: row.option_c || '',\r\n    option_d: row.option_d || '',\r\n    correct_option: row.correct_option || '',\r\n    explanation: row.explanation || '',\r\n    is_active: Boolean(row.is_active),\r\n    created_at: row.created_at || null,\r\n  }\r\n}\r\n\r\nexport async function getTestQuestions(testId) {\r\n  const normalizedTestId = normalizeTestId(testId)\r\n\r\n  const { data, error } = await supabase.rpc('admin_list_test_questions_secure', {\r\n    p_test_id: normalizedTestId,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return Array.isArray(data)\r\n    ? data.map(mapQuestionRow)\r\n    : []\r\n}\r\n\r\nexport async function createTestQuestion(testId, payload) {\r\n  const normalizedTestId = normalizeTestId(testId)\r\n  const normalizedPayload = validateQuestionPayload(payload)\r\n\r\n  const { data, error } = await supabase.rpc('admin_create_question_secure', {\r\n    p_test_id: normalizedTestId,\r\n    p_question_text: normalizedPayload.question_text,\r\n    p_option_a: normalizedPayload.option_a,\r\n    p_option_b: normalizedPayload.option_b,\r\n    p_option_c: normalizedPayload.option_c,\r\n    p_option_d: normalizedPayload.option_d,\r\n    p_correct_option: normalizedPayload.correct_option,\r\n    p_question_order: normalizedPayload.question_order,\r\n    p_explanation: normalizedPayload.explanation,\r\n    p_is_active: normalizedPayload.is_active,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  const createdQuestionId = Number(data?.question_id || 0)\r\n  const questions = await getTestQuestions(normalizedTestId)\r\n\r\n  return (\r\n    questions.find((question) => question.question_id === createdQuestionId) || null\r\n  )\r\n}\r\n\r\nexport async function updateTestQuestion(questionId, payload) {\r\n  const normalizedQuestionId = normalizeQuestionId(questionId)\r\n  const normalizedPayload = validateQuestionPayload(payload)\r\n\r\n  const { error } = await supabase.rpc('admin_update_question_secure', {\r\n    p_question_id: normalizedQuestionId,\r\n    p_question_text: normalizedPayload.question_text,\r\n    p_option_a: normalizedPayload.option_a,\r\n    p_option_b: normalizedPayload.option_b,\r\n    p_option_c: normalizedPayload.option_c,\r\n    p_option_d: normalizedPayload.option_d,\r\n    p_correct_option: normalizedPayload.correct_option,\r\n    p_question_order: normalizedPayload.question_order,\r\n    p_explanation: normalizedPayload.explanation,\r\n    p_is_active: normalizedPayload.is_active,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return true\r\n}\r\n\r\nexport async function setTestQuestionActive(questionId, isActive) {\r\n  const normalizedQuestionId = normalizeQuestionId(questionId)\r\n\r\n  const { data, error } = await supabase.rpc('admin_set_question_active_secure', {\r\n    p_question_id: normalizedQuestionId,\r\n    p_is_active: normalizeBoolean(isActive),\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return data || null\r\n}"
+}

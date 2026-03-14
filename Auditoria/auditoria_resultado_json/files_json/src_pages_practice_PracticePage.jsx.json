@@ -1,0 +1,26 @@
+{
+  "path": "src/pages/practice/PracticePage.jsx",
+  "name": "PracticePage.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 890,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 29,
+    "imports": [
+      "../../components/ui/Card",
+      "../../components/ui/PageHeader",
+      "../../layouts/DashboardLayout",
+      "Card",
+      "DashboardLayout",
+      "PageHeader",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "PracticePage"
+    ]
+  },
+  "content": "import { useSearchParams } from 'react-router-dom'\r\nimport DashboardLayout from '../../layouts/DashboardLayout'\r\nimport Card from '../../components/ui/Card'\r\nimport PageHeader from '../../components/ui/PageHeader'\r\n\r\nfunction PracticePage() {\r\n  const [searchParams] = useSearchParams()\r\n  const encounterId = searchParams.get('encounter')\r\n\r\n  return (\r\n    <DashboardLayout\r\n      title=\"Práctica\"\r\n      subtitle=\"Práctica guiada del encuentro seleccionado\"\r\n    >\r\n      <PageHeader\r\n        title={`Práctica del encuentro ${encounterId || '-'}`}\r\n        subtitle=\"En un paso posterior conectaremos la práctica interactiva.\"\r\n      />\r\n\r\n      <Card className=\"p-6\">\r\n        <p className=\"text-slate-300\">\r\n          Encuentro seleccionado: <strong>{encounterId || 'No definido'}</strong>\r\n        </p>\r\n      </Card>\r\n    </DashboardLayout>\r\n  )\r\n}\r\n\r\nexport default PracticePage"
+}

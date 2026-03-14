@@ -1,0 +1,25 @@
+{
+  "path": "src/components/ui/LogoutButton.jsx",
+  "name": "LogoutButton.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 680,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 27,
+    "imports": [
+      "../../features/auth/auth.service",
+      "./Button",
+      "Button",
+      "lucide-react",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "LogoutButton",
+      "handleLogout"
+    ]
+  },
+  "content": "import { useNavigate } from 'react-router-dom'\r\nimport { LogOut } from 'lucide-react'\r\nimport Button from './Button'\r\nimport { signOut } from '../../features/auth/auth.service'\r\n\r\nfunction LogoutButton() {\r\n  const navigate = useNavigate()\r\n\r\n  async function handleLogout() {\r\n    try {\r\n      await signOut()\r\n      navigate('/login', { replace: true })\r\n    } catch (error) {\r\n      console.error('Error cerrando sesión:', error)\r\n      alert('No se pudo cerrar la sesión')\r\n    }\r\n  }\r\n\r\n  return (\r\n    <Button variant=\"danger\" onClick={handleLogout} className=\"gap-2\">\r\n      <LogOut size={16} />\r\n      Cerrar sesión\r\n    </Button>\r\n  )\r\n}\r\n\r\nexport default LogoutButton"
+}

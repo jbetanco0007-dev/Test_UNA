@@ -1,0 +1,16 @@
+{
+  "path": "src/utils/formatters.js",
+  "name": "formatters.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 0,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 0,
+    "imports": [],
+    "discovered_symbols": []
+  },
+  "content": ""
+}

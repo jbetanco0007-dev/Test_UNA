@@ -1,0 +1,21 @@
+{
+  "path": "src/app/App.jsx",
+  "name": "App.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 101,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 7,
+    "imports": [
+      "./router",
+      "AppRouter"
+    ],
+    "discovered_symbols": [
+      "App"
+    ]
+  },
+  "content": "import AppRouter from './router'\r\n\r\nfunction App() {\r\n  return <AppRouter />\r\n}\r\n\r\nexport default App"
+}

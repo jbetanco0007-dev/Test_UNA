@@ -1,0 +1,24 @@
+{
+  "path": "src/features/auth/auth.service.js",
+  "name": "auth.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 1556,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 69,
+    "imports": [
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "getProfile",
+      "signIn",
+      "signOut",
+      "signUp",
+      "updateMyProfile"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\n\r\nexport async function signUp(email, password, profileData = {}) {\r\n  const { data, error } = await supabase.auth.signUp({\r\n    email: email.trim().toLowerCase(),\r\n    password,\r\n    options: {\r\n      data: {\r\n        nombre: (profileData.nombre || '').trim().toUpperCase(),\r\n        carrera: profileData.carrera || '',\r\n        grupo: profileData.grupo || '',\r\n        turno: profileData.turno || '',\r\n      },\r\n    },\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}\r\n\r\nexport async function signIn(email, password) {\r\n  const { data, error } = await supabase.auth.signInWithPassword({\r\n    email: email.trim().toLowerCase(),\r\n    password,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}\r\n\r\nexport async function signOut() {\r\n  const { error } = await supabase.auth.signOut()\r\n\r\n  if (error) throw error\r\n}\r\n\r\nexport async function getProfile(userId) {\r\n  const { data, error } = await supabase\r\n    .from('profiles')\r\n    .select('*')\r\n    .eq('id', userId)\r\n    .maybeSingle()\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}\r\n\r\nexport async function updateMyProfile(userId, profileData) {\r\n  const payload = {\r\n    nombre: (profileData.nombre || '').trim().toUpperCase(),\r\n    carrera: profileData.carrera || null,\r\n    grupo: profileData.grupo || null,\r\n    turno: profileData.turno || null,\r\n  }\r\n\r\n  const { data, error } = await supabase\r\n    .from('profiles')\r\n    .update(payload)\r\n    .eq('id', userId)\r\n    .select()\r\n    .maybeSingle()\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}"
+}

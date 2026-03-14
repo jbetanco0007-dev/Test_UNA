@@ -1,0 +1,22 @@
+{
+  "path": "src/guards/RoleGuard.jsx",
+  "name": "RoleGuard.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1135,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 41,
+    "imports": [
+      "../features/auth/auth.hooks",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "RoleGuard",
+      "resolveFallbackRoute"
+    ]
+  },
+  "content": "import { Navigate, useLocation } from 'react-router-dom'\r\nimport { useAuth } from '../features/auth/auth.hooks'\r\n\r\nfunction resolveFallbackRoute(role) {\r\n  if (role === 'admin' || role === 'teacher') {\r\n    return '/admin'\r\n  }\r\n\r\n  return '/student'\r\n}\r\n\r\nfunction RoleGuard({ allow = [], children }) {\r\n  const location = useLocation()\r\n  const { profile, loading, session } = useAuth()\r\n\r\n  if (loading) {\r\n    return (\r\n      <div className=\"flex min-h-screen items-center justify-center bg-[#0a0c10] text-white\">\r\n        <div className=\"rounded-3xl border border-slate-800 bg-[#11141b] px-8 py-6\">\r\n          <p className=\"text-slate-300\">Verificando permisos...</p>\r\n        </div>\r\n      </div>\r\n    )\r\n  }\r\n\r\n  if (!session) {\r\n    return <Navigate to=\"/login\" replace state={{ from: location }} />\r\n  }\r\n\r\n  const currentRole = profile?.rol || 'student'\r\n  const normalizedAllow = Array.isArray(allow) ? allow : []\r\n  const isAllowed = normalizedAllow.includes(currentRole)\r\n\r\n  if (!isAllowed) {\r\n    return <Navigate to={resolveFallbackRoute(currentRole)} replace />\r\n  }\r\n\r\n  return children\r\n}\r\n\r\nexport default RoleGuard"
+}

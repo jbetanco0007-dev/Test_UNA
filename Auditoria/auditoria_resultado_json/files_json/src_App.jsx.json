@@ -1,0 +1,21 @@
+{
+  "path": "src/App.jsx",
+  "name": "App.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1756,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 56,
+    "imports": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "discovered_symbols": [
+      "App"
+    ]
+  },
+  "content": "import { motion } from 'framer-motion'\nimport { GraduationCap } from 'lucide-react'\n\nfunction App() {\n  return (\n    <div className=\"min-h-screen bg-[#0a0c10] text-white flex items-center justify-center px-6\">\n      <motion.div\n        initial={{ opacity: 0, y: 30 }}\n        animate={{ opacity: 1, y: 0 }}\n        transition={{ duration: 0.6 }}\n        className=\"w-full max-w-2xl rounded-3xl border border-slate-800 bg-[#11141b] p-10 shadow-2xl\"\n      >\n        <div className=\"flex items-center gap-4 mb-6\">\n          <div className=\"rounded-2xl bg-blue-600/10 p-4\">\n            <GraduationCap className=\"text-blue-500\" size={34} />\n          </div>\n\n          <div>\n            <h1 className=\"text-4xl font-black italic uppercase tracking-tight\">\n              UNA <span className=\"text-blue-500\">Digital</span>\n            </h1>\n            <p className=\"text-slate-400 mt-1\">\n              Base inicial del proyecto lista\n            </p>\n          </div>\n        </div>\n\n        <div className=\"rounded-2xl border border-slate-800 bg-[#0a0c10] p-6 space-y-3\">\n          <p className=\"text-sm text-slate-300\">\n            Stack configurado correctamente:\n          </p>\n\n          <div className=\"flex flex-wrap gap-3\">\n            {[\n              'React',\n              'Vite',\n              'Tailwind CSS',\n              'Framer Motion',\n              'Lucide React',\n              'Supabase',\n            ].map((item) => (\n              <span\n                key={item}\n                className=\"rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200\"\n              >\n                {item}\n              </span>\n            ))}\n          </div>\n        </div>\n      </motion.div>\n    </div>\n  )\n}\n\nexport default App"
+}

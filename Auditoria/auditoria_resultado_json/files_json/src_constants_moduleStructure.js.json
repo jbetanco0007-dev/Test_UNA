@@ -1,0 +1,16 @@
+{
+  "path": "src/constants/moduleStructure.js",
+  "name": "moduleStructure.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 902,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 18,
+    "imports": [],
+    "discovered_symbols": []
+  },
+  "content": "export const MODULE_INFO = {\r\n  code: 'PM05-26',\r\n  name: 'Informática Básica',\r\n}\r\n\r\nexport const UNIT_IMAGES = {\r\n  1: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop',\r\n  2: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop',\r\n  3: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop',\r\n  4: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',\r\n}\r\n\r\nexport const UNIT_DESCRIPTIONS = {\r\n  1: 'Fundamentos del entorno Windows, seguridad informática, navegación en Internet y herramientas web.',\r\n  2: 'Búsqueda, organización y citación académica de información.',\r\n  3: 'Documentos académicos con formato, estilos, tablas e imágenes.',\r\n  4: 'Excel, análisis de datos, gráficos y presentaciones multimedia.',\r\n}"
+}

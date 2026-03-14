@@ -1,0 +1,25 @@
+{
+  "path": "src/features/resources/resources.service.js",
+  "name": "resources.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 2326,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 86,
+    "imports": [
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "getEncounterDashboard",
+      "getEncounterResources",
+      "markEncounterResourcesViewed",
+      "normalizeEncounterId",
+      "normalizeResource",
+      "openEncounter"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\n\r\nfunction normalizeEncounterId(encounterId) {\r\n  const parsed = Number(encounterId)\r\n\r\n  if (!Number.isInteger(parsed) || parsed <= 0) {\r\n    throw new Error('ID de encuentro no válido')\r\n  }\r\n\r\n  return parsed\r\n}\r\n\r\nfunction normalizeResource(resource) {\r\n  return {\r\n    id: resource.resource_id || resource.id,\r\n    resource_id: resource.resource_id || resource.id,\r\n    encounter_id: resource.encounter_id,\r\n    encounter_title: resource.encounter_title || '',\r\n    title: resource.title || 'Recurso sin título',\r\n    description: resource.description || '',\r\n    resource_type: resource.resource_type || 'document',\r\n    resource_url: resource.resource_url || null,\r\n    file_path: resource.file_path || null,\r\n    sort_order: Number(resource.sort_order || 0),\r\n    created_at: resource.created_at || null,\r\n    updated_at: resource.updated_at || null,\r\n  }\r\n}\r\n\r\nexport async function getEncounterResources(encounterId) {\r\n  const normalizedEncounterId = normalizeEncounterId(encounterId)\r\n\r\n  const { data, error } = await supabase.rpc(\r\n    'get_my_encounter_resources_secure',\r\n    {\r\n      p_encounter_id: normalizedEncounterId,\r\n    }\r\n  )\r\n\r\n  if (error) throw error\r\n\r\n  return Array.isArray(data)\r\n    ? data\r\n        .map(normalizeResource)\r\n        .sort((a, b) => a.sort_order - b.sort_order)\r\n    : []\r\n}\r\n\r\nexport async function openEncounter(encounterId) {\r\n  const normalizedEncounterId = normalizeEncounterId(encounterId)\r\n\r\n  const { data, error } = await supabase.rpc('open_my_encounter_secure', {\r\n    p_encounter_id: normalizedEncounterId,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}\r\n\r\nexport async function markEncounterResourcesViewed(encounterId) {\r\n  const normalizedEncounterId = normalizeEncounterId(encounterId)\r\n\r\n  const { data, error } = await supabase.rpc('mark_resources_viewed_secure', {\r\n    p_encounter_id: normalizedEncounterId,\r\n  })\r\n\r\n  if (error) throw error\r\n\r\n  return data\r\n}\r\n\r\nexport async function getEncounterDashboard(encounterId) {\r\n  const normalizedEncounterId = normalizeEncounterId(encounterId)\r\n\r\n  const { data, error } = await supabase.rpc(\r\n    'get_my_encounter_dashboard_secure',\r\n    {\r\n      p_encounter_id: normalizedEncounterId,\r\n    }\r\n  )\r\n\r\n  if (error) throw error\r\n\r\n  return data || null\r\n}"
+}

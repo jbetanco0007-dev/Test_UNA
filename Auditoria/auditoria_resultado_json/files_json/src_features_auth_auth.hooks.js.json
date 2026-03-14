@@ -1,0 +1,21 @@
+{
+  "path": "src/features/auth/auth.hooks.js",
+  "name": "auth.hooks.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 305,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 12,
+    "imports": [
+      "./auth.context",
+      "react"
+    ],
+    "discovered_symbols": [
+      "useAuth"
+    ]
+  },
+  "content": "import { useContext } from 'react'\r\nimport { AuthContext } from './auth.context'\r\n\r\nexport function useAuth() {\r\n  const context = useContext(AuthContext)\r\n\r\n  if (context === undefined || context === null) {\r\n    throw new Error('useAuth debe usarse dentro de <AuthProvider>')\r\n  }\r\n\r\n  return context\r\n}"
+}

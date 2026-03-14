@@ -1,0 +1,668 @@
+{
+  "generated_at": "2026-03-14T05:37:37.821402+00:00",
+  "source": "Test_UNA4.zip",
+  "tree": {
+    ".env": {},
+    ".gitignore": {},
+    "README.md": {},
+    "eslint.config.js": {},
+    "index.html": {},
+    "package-lock.json": {},
+    "package.json": {},
+    "public": {
+      "vite.svg": {}
+    },
+    "src": {
+      "App.css": {},
+      "App.jsx": {},
+      "app": {
+        "App.jsx": {},
+        "router.jsx": {}
+      },
+      "assets": {
+        "react.svg": {}
+      },
+      "components": {
+        "ui": {
+          "AdminAnalyticsPanel.jsx": {},
+          "AdminAttemptsTable.jsx": {},
+          "AdminTestCard.jsx": {},
+          "Button.jsx": {},
+          "Card.jsx": {},
+          "EncounterListCard.jsx": {},
+          "EncounterStatusBadge.jsx": {},
+          "Input.jsx": {},
+          "LogoutButton.jsx": {},
+          "PageHeader.jsx": {},
+          "Select.jsx": {},
+          "StatusBadge.jsx": {},
+          "UnitCard.jsx": {},
+          "UnitSection.jsx": {}
+        }
+      },
+      "constants": {
+        "academic.js": {},
+        "careers.js": {},
+        "groups.js": {},
+        "moduleStructure.js": {}
+      },
+      "features": {
+        "auth": {
+          "auth.context.jsx": {},
+          "auth.hooks.js": {},
+          "auth.schemas.js": {},
+          "auth.service.js": {}
+        },
+        "grades": {
+          "grades.service.js": {},
+          "grades.utils.js": {}
+        },
+        "quizzes": {
+          "quizzes.admin.service.js": {},
+          "quizzes.analytics.service.js": {},
+          "quizzes.data.js": {},
+          "quizzes.questions.service.js": {},
+          "quizzes.results.service.js": {},
+          "quizzes.service.js": {},
+          "quizzes.utils.js": {}
+        },
+        "resources": {
+          "resources.service.js": {}
+        },
+        "students": {
+          "students.hooks.js": {},
+          "students.schemas.js": {},
+          "students.service.js": {}
+        }
+      },
+      "guards": {
+        "ProtectedRoute.jsx": {},
+        "RoleGuard.jsx": {}
+      },
+      "index.css": {},
+      "layouts": {
+        "AuthLayout.jsx": {},
+        "DashboardLayout.jsx": {}
+      },
+      "lib": {
+        "supabase.js": {}
+      },
+      "main.jsx": {},
+      "pages": {
+        "admin": {
+          "AdminDashboardPage.jsx": {},
+          "AttemptReviewPage.jsx": {}
+        },
+        "auth": {
+          "LoginPage.jsx": {},
+          "RegisterPage.jsx": {}
+        },
+        "practice": {
+          "PracticePage.jsx": {}
+        },
+        "quiz": {
+          "QuizPage.jsx": {}
+        },
+        "student": {
+          "EncounterPage.jsx": {},
+          "PracticePage.jsx": {},
+          "StudentDashboardPage.jsx": {}
+        }
+      },
+      "styles": {
+        "index.css": {}
+      },
+      "utils": {
+        "formatters.js": {},
+        "validators.js": {}
+      }
+    },
+    "vite.config.js": {}
+  },
+  "flat_files": [
+    {
+      "path": ".env",
+      "name": ".env",
+      "extension": "",
+      "size_bytes": 291,
+      "is_text": false,
+      "language": "unknown"
+    },
+    {
+      "path": ".gitignore",
+      "name": ".gitignore",
+      "extension": "",
+      "size_bytes": 253,
+      "is_text": false,
+      "language": "unknown"
+    },
+    {
+      "path": "README.md",
+      "name": "README.md",
+      "extension": ".md",
+      "size_bytes": 1157,
+      "is_text": true,
+      "language": "markdown"
+    },
+    {
+      "path": "eslint.config.js",
+      "name": "eslint.config.js",
+      "extension": ".js",
+      "size_bytes": 758,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "index.html",
+      "name": "index.html",
+      "extension": ".html",
+      "size_bytes": 357,
+      "is_text": true,
+      "language": "html"
+    },
+    {
+      "path": "package-lock.json",
+      "name": "package-lock.json",
+      "extension": ".json",
+      "size_bytes": 129802,
+      "is_text": true,
+      "language": "json"
+    },
+    {
+      "path": "package.json",
+      "name": "package.json",
+      "extension": ".json",
+      "size_bytes": 808,
+      "is_text": true,
+      "language": "json"
+    },
+    {
+      "path": "public/vite.svg",
+      "name": "vite.svg",
+      "extension": ".svg",
+      "size_bytes": 1497,
+      "is_text": false,
+      "language": "unknown"
+    },
+    {
+      "path": "src/App.css",
+      "name": "App.css",
+      "extension": ".css",
+      "size_bytes": 606,
+      "is_text": true,
+      "language": "css"
+    },
+    {
+      "path": "src/App.jsx",
+      "name": "App.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1756,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/app/App.jsx",
+      "name": "App.jsx",
+      "extension": ".jsx",
+      "size_bytes": 101,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/app/router.jsx",
+      "name": "router.jsx",
+      "extension": ".jsx",
+      "size_bytes": 2450,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/assets/react.svg",
+      "name": "react.svg",
+      "extension": ".svg",
+      "size_bytes": 4126,
+      "is_text": false,
+      "language": "unknown"
+    },
+    {
+      "path": "src/components/ui/AdminAnalyticsPanel.jsx",
+      "name": "AdminAnalyticsPanel.jsx",
+      "extension": ".jsx",
+      "size_bytes": 9800,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/AdminAttemptsTable.jsx",
+      "name": "AdminAttemptsTable.jsx",
+      "extension": ".jsx",
+      "size_bytes": 6530,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/AdminTestCard.jsx",
+      "name": "AdminTestCard.jsx",
+      "extension": ".jsx",
+      "size_bytes": 19298,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/Button.jsx",
+      "name": "Button.jsx",
+      "extension": ".jsx",
+      "size_bytes": 874,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/Card.jsx",
+      "name": "Card.jsx",
+      "extension": ".jsx",
+      "size_bytes": 229,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/EncounterListCard.jsx",
+      "name": "EncounterListCard.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1836,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/EncounterStatusBadge.jsx",
+      "name": "EncounterStatusBadge.jsx",
+      "extension": ".jsx",
+      "size_bytes": 419,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/Input.jsx",
+      "name": "Input.jsx",
+      "extension": ".jsx",
+      "size_bytes": 558,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/LogoutButton.jsx",
+      "name": "LogoutButton.jsx",
+      "extension": ".jsx",
+      "size_bytes": 680,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/PageHeader.jsx",
+      "name": "PageHeader.jsx",
+      "extension": ".jsx",
+      "size_bytes": 321,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/Select.jsx",
+      "name": "Select.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1031,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/StatusBadge.jsx",
+      "name": "StatusBadge.jsx",
+      "extension": ".jsx",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/UnitCard.jsx",
+      "name": "UnitCard.jsx",
+      "extension": ".jsx",
+      "size_bytes": 5881,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/components/ui/UnitSection.jsx",
+      "name": "UnitSection.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1028,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/constants/academic.js",
+      "name": "academic.js",
+      "extension": ".js",
+      "size_bytes": 738,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/constants/careers.js",
+      "name": "careers.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/constants/groups.js",
+      "name": "groups.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/constants/moduleStructure.js",
+      "name": "moduleStructure.js",
+      "extension": ".js",
+      "size_bytes": 902,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/auth/auth.context.jsx",
+      "name": "auth.context.jsx",
+      "extension": ".jsx",
+      "size_bytes": 2423,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/features/auth/auth.hooks.js",
+      "name": "auth.hooks.js",
+      "extension": ".js",
+      "size_bytes": 305,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/auth/auth.schemas.js",
+      "name": "auth.schemas.js",
+      "extension": ".js",
+      "size_bytes": 1172,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/auth/auth.service.js",
+      "name": "auth.service.js",
+      "extension": ".js",
+      "size_bytes": 1556,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/grades/grades.service.js",
+      "name": "grades.service.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/grades/grades.utils.js",
+      "name": "grades.utils.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.admin.service.js",
+      "name": "quizzes.admin.service.js",
+      "extension": ".js",
+      "size_bytes": 3749,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.analytics.service.js",
+      "name": "quizzes.analytics.service.js",
+      "extension": ".js",
+      "size_bytes": 8247,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.data.js",
+      "name": "quizzes.data.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.questions.service.js",
+      "name": "quizzes.questions.service.js",
+      "extension": ".js",
+      "size_bytes": 5326,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.results.service.js",
+      "name": "quizzes.results.service.js",
+      "extension": ".js",
+      "size_bytes": 262,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.service.js",
+      "name": "quizzes.service.js",
+      "extension": ".js",
+      "size_bytes": 10712,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/quizzes/quizzes.utils.js",
+      "name": "quizzes.utils.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/resources/resources.service.js",
+      "name": "resources.service.js",
+      "extension": ".js",
+      "size_bytes": 2326,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/students/students.hooks.js",
+      "name": "students.hooks.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/students/students.schemas.js",
+      "name": "students.schemas.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/features/students/students.service.js",
+      "name": "students.service.js",
+      "extension": ".js",
+      "size_bytes": 3090,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/guards/ProtectedRoute.jsx",
+      "name": "ProtectedRoute.jsx",
+      "extension": ".jsx",
+      "size_bytes": 773,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/guards/RoleGuard.jsx",
+      "name": "RoleGuard.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1135,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/index.css",
+      "name": "index.css",
+      "extension": ".css",
+      "size_bytes": 215,
+      "is_text": true,
+      "language": "css"
+    },
+    {
+      "path": "src/layouts/AuthLayout.jsx",
+      "name": "AuthLayout.jsx",
+      "extension": ".jsx",
+      "size_bytes": 1092,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/layouts/DashboardLayout.jsx",
+      "name": "DashboardLayout.jsx",
+      "extension": ".jsx",
+      "size_bytes": 861,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/lib/supabase.js",
+      "name": "supabase.js",
+      "extension": ".js",
+      "size_bytes": 389,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/main.jsx",
+      "name": "main.jsx",
+      "extension": ".jsx",
+      "size_bytes": 437,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/admin/AdminDashboardPage.jsx",
+      "name": "AdminDashboardPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 6629,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/admin/AttemptReviewPage.jsx",
+      "name": "AttemptReviewPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 3222,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/auth/LoginPage.jsx",
+      "name": "LoginPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 4689,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/auth/RegisterPage.jsx",
+      "name": "RegisterPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 4819,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/practice/PracticePage.jsx",
+      "name": "PracticePage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 890,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/quiz/QuizPage.jsx",
+      "name": "QuizPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 19345,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/student/EncounterPage.jsx",
+      "name": "EncounterPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 5360,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/student/PracticePage.jsx",
+      "name": "PracticePage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 10961,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/pages/student/StudentDashboardPage.jsx",
+      "name": "StudentDashboardPage.jsx",
+      "extension": ".jsx",
+      "size_bytes": 4113,
+      "is_text": true,
+      "language": "javascript-react"
+    },
+    {
+      "path": "src/styles/index.css",
+      "name": "index.css",
+      "extension": ".css",
+      "size_bytes": 268,
+      "is_text": true,
+      "language": "css"
+    },
+    {
+      "path": "src/utils/formatters.js",
+      "name": "formatters.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "src/utils/validators.js",
+      "name": "validators.js",
+      "extension": ".js",
+      "size_bytes": 0,
+      "is_text": true,
+      "language": "javascript"
+    },
+    {
+      "path": "vite.config.js",
+      "name": "vite.config.js",
+      "extension": ".js",
+      "size_bytes": 191,
+      "is_text": true,
+      "language": "javascript"
+    }
+  ]
+}

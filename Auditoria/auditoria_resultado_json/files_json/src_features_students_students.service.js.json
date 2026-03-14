@@ -1,0 +1,27 @@
+{
+  "path": "src/features/students/students.service.js",
+  "name": "students.service.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 3090,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 109,
+    "imports": [
+      "../../constants/moduleStructure",
+      "../../lib/supabase"
+    ],
+    "discovered_symbols": [
+      "buildEncounterMap",
+      "buildUnitsFromProgress",
+      "getStudentAcademicProgress",
+      "getStudentDashboardData",
+      "getStudentDashboardSummary",
+      "normalizeEncounterRecord",
+      "normalizeUnitRecord"
+    ]
+  },
+  "content": "import { supabase } from '../../lib/supabase'\r\nimport { UNIT_IMAGES, UNIT_DESCRIPTIONS } from '../../constants/moduleStructure'\r\n\r\nfunction buildEncounterMap(progressRows) {\r\n  const encounterProgressMap = new Map()\r\n\r\n  for (const row of progressRows || []) {\r\n    encounterProgressMap.set(row.encounter_id, row)\r\n  }\r\n\r\n  return encounterProgressMap\r\n}\r\n\r\nfunction normalizeUnitRecord(unitId, encounterRow) {\r\n  return {\r\n    id: unitId,\r\n    key: `unit-${unitId}`,\r\n    title: `Unidad ${encounterRow.unit_number}`,\r\n    shortTitle: encounterRow.unit_title,\r\n    image: UNIT_IMAGES[encounterRow.unit_number] || UNIT_IMAGES[unitId] || '',\r\n    description:\r\n      UNIT_DESCRIPTIONS[encounterRow.unit_number] ||\r\n      UNIT_DESCRIPTIONS[unitId] ||\r\n      '',\r\n    encounters: [],\r\n  }\r\n}\r\n\r\nfunction normalizeEncounterRecord(encounterRow, progressRow) {\r\n  return {\r\n    id: encounterRow.encounter_id,\r\n    unitId: encounterRow.unit_id,\r\n    title: encounterRow.encounter_title,\r\n    enabled: Boolean(progressRow?.is_available),\r\n    status: progressRow?.status || 'locked',\r\n    progressPercent: Number(progressRow?.progress_percent || 0),\r\n    resourcesViewed: Boolean(progressRow?.resources_viewed),\r\n    practiceCompleted: Boolean(progressRow?.practice_completed),\r\n    testCompleted: Boolean(progressRow?.test_completed),\r\n    encounterNumber: encounterRow.encounter_number,\r\n  }\r\n}\r\n\r\nfunction buildUnitsFromProgress(progressRows) {\r\n  const unitsMap = new Map()\r\n\r\n  for (const row of progressRows || []) {\r\n    const unitId = row.unit_id\r\n\r\n    if (!unitsMap.has(unitId)) {\r\n      unitsMap.set(unitId, normalizeUnitRecord(unitId, row))\r\n    }\r\n\r\n    const unit = unitsMap.get(unitId)\r\n\r\n    unit.encounters.push(\r\n      normalizeEncounterRecord(row, {\r\n        is_available: row.is_available,\r\n        status: row.status,\r\n        progress_percent: row.progress_percent,\r\n        resources_viewed: row.resources_viewed,\r\n        practice_completed: row.practice_completed,\r\n        test_completed: row.test_completed,\r\n      })\r\n    )\r\n  }\r\n\r\n  return Array.from(unitsMap.values())\r\n    .map((unit) => ({\r\n      ...unit,\r\n      encounters: [...unit.encounters].sort(\r\n        (a, b) => a.encounterNumber - b.encounterNumber\r\n      ),\r\n    }))\r\n    .sort((a, b) => a.id - b.id)\r\n}\r\n\r\nexport async function getStudentDashboardSummary() {\r\n  const { data, error } = await supabase.rpc('get_my_dashboard_summary_secure')\r\n\r\n  if (error) throw error\r\n\r\n  return data || null\r\n}\r\n\r\nexport async function getStudentAcademicProgress() {\r\n  const { data, error } = await supabase.rpc('get_my_academic_progress_secure')\r\n\r\n  if (error) throw error\r\n\r\n  return Array.isArray(data) ? data : []\r\n}\r\n\r\nexport async function getStudentDashboardData() {\r\n  const [summary, progressRows] = await Promise.all([\r\n    getStudentDashboardSummary(),\r\n    getStudentAcademicProgress(),\r\n  ])\r\n\r\n  const units = buildUnitsFromProgress(progressRows)\r\n  const encounterProgressMap = buildEncounterMap(progressRows)\r\n\r\n  return {\r\n    summary,\r\n    units,\r\n    encounterProgressMap,\r\n    progressRows,\r\n  }\r\n}"
+}

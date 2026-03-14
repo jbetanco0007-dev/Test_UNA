@@ -1,0 +1,40 @@
+{
+  "path": "src/app/router.jsx",
+  "name": "router.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 2450,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 108,
+    "imports": [
+      "../guards/ProtectedRoute",
+      "../guards/RoleGuard",
+      "../pages/admin/AdminDashboardPage",
+      "../pages/admin/AttemptReviewPage",
+      "../pages/auth/LoginPage",
+      "../pages/auth/RegisterPage",
+      "../pages/quiz/QuizPage",
+      "../pages/student/EncounterPage",
+      "../pages/student/PracticePage",
+      "../pages/student/StudentDashboardPage",
+      "AdminDashboardPage",
+      "AttemptReviewPage",
+      "EncounterPage",
+      "LoginPage",
+      "PracticePage",
+      "ProtectedRoute",
+      "QuizPage",
+      "RegisterPage",
+      "RoleGuard",
+      "StudentDashboardPage",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "AppRouter"
+    ]
+  },
+  "content": "import { Navigate, useRoutes } from 'react-router-dom'\r\n\r\nimport LoginPage from '../pages/auth/LoginPage'\r\nimport RegisterPage from '../pages/auth/RegisterPage'\r\n\r\nimport StudentDashboardPage from '../pages/student/StudentDashboardPage'\r\nimport EncounterPage from '../pages/student/EncounterPage'\r\nimport PracticePage from '../pages/student/PracticePage'\r\n\r\nimport AdminDashboardPage from '../pages/admin/AdminDashboardPage'\r\nimport AttemptReviewPage from '../pages/admin/AttemptReviewPage'\r\n\r\nimport QuizPage from '../pages/quiz/QuizPage'\r\n\r\nimport ProtectedRoute from '../guards/ProtectedRoute'\r\nimport RoleGuard from '../guards/RoleGuard'\r\n\r\nfunction AppRouter() {\r\n  return useRoutes([\r\n    {\r\n      path: '/',\r\n      element: <Navigate to=\"/login\" replace />,\r\n    },\r\n\r\n    {\r\n      path: '/login',\r\n      element: <LoginPage />,\r\n    },\r\n\r\n    {\r\n      path: '/register',\r\n      element: <RegisterPage />,\r\n    },\r\n\r\n    {\r\n      path: '/student',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['student']}>\r\n            <StudentDashboardPage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '/encounter/:encounterId',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['student']}>\r\n            <EncounterPage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '/practice/:encounterId',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['student']}>\r\n            <PracticePage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '/quiz/:encounterId',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['student']}>\r\n            <QuizPage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '/admin',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['admin', 'teacher']}>\r\n            <AdminDashboardPage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '/admin/attempt/:attemptId',\r\n      element: (\r\n        <ProtectedRoute>\r\n          <RoleGuard allow={['admin', 'teacher']}>\r\n            <AttemptReviewPage />\r\n          </RoleGuard>\r\n        </ProtectedRoute>\r\n      ),\r\n    },\r\n\r\n    {\r\n      path: '*',\r\n      element: <Navigate to=\"/login\" replace />,\r\n    },\r\n  ])\r\n}\r\n\r\nexport default AppRouter"
+}

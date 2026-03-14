@@ -1,0 +1,27 @@
+{
+  "path": "src/components/ui/EncounterListCard.jsx",
+  "name": "EncounterListCard.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1836,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 60,
+    "imports": [
+      "./Button",
+      "./Card",
+      "./EncounterStatusBadge",
+      "Button",
+      "Card",
+      "EncounterStatusBadge",
+      "lucide-react",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "EncounterListCard"
+    ]
+  },
+  "content": "import { Link } from 'react-router-dom'\r\nimport { ClipboardList, MonitorSmartphone, Lock } from 'lucide-react'\r\nimport Card from './Card'\r\nimport Button from './Button'\r\nimport EncounterStatusBadge from './EncounterStatusBadge'\r\n\r\nfunction EncounterListCard({ encounter }) {\r\n  const quizUrl = `/quiz?encounter=${encounter.id}&test=${encounter.testId}`\r\n  const practiceUrl = `/practice?encounter=${encounter.id}`\r\n\r\n  return (\r\n    <Card className=\"p-5\">\r\n      <div className=\"mb-4 flex items-start justify-between gap-4\">\r\n        <div>\r\n          <p className=\"text-sm font-semibold text-blue-400\">\r\n            Encuentro {encounter.id}\r\n          </p>\r\n          <h3 className=\"mt-1 text-lg font-bold text-white\">\r\n            {encounter.title}\r\n          </h3>\r\n        </div>\r\n\r\n        <EncounterStatusBadge enabled={encounter.enabled} />\r\n      </div>\r\n\r\n      <p className=\"text-sm leading-6 text-slate-400\">\r\n        {encounter.summary}\r\n      </p>\r\n\r\n      <div className=\"mt-5 grid gap-3 md:grid-cols-2\">\r\n        {encounter.enabled ? (\r\n          <>\r\n            <Link to={quizUrl}>\r\n              <Button className=\"w-full gap-2\">\r\n                <ClipboardList size={16} />\r\n                Ir al test\r\n              </Button>\r\n            </Link>\r\n\r\n            <Link to={practiceUrl}>\r\n              <Button variant=\"secondary\" className=\"w-full gap-2\">\r\n                <MonitorSmartphone size={16} />\r\n                Ir a práctica\r\n              </Button>\r\n            </Link>\r\n          </>\r\n        ) : (\r\n          <div className=\"md:col-span-2\">\r\n            <Button variant=\"ghost\" className=\"w-full gap-2\" disabled>\r\n              <Lock size={16} />\r\n              Aún no disponible\r\n            </Button>\r\n          </div>\r\n        )}\r\n      </div>\r\n    </Card>\r\n  )\r\n}\r\n\r\nexport default EncounterListCard"
+}

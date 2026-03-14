@@ -1,0 +1,20 @@
+{
+  "path": "src/layouts/DashboardLayout.jsx",
+  "name": "DashboardLayout.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 861,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 26,
+    "imports": [
+      "lucide-react"
+    ],
+    "discovered_symbols": [
+      "DashboardLayout"
+    ]
+  },
+  "content": "import { GraduationCap } from 'lucide-react'\r\n\r\nfunction DashboardLayout({ title, subtitle, children }) {\r\n  return (\r\n    <div className=\"min-h-screen bg-[#0a0c10] text-white\">\r\n      <header className=\"border-b border-slate-800 bg-[#11141b]\">\r\n        <div className=\"mx-auto flex max-w-7xl items-center gap-4 px-6 py-5\">\r\n          <div className=\"rounded-2xl bg-blue-600/10 p-3\">\r\n            <GraduationCap className=\"text-blue-500\" size={28} />\r\n          </div>\r\n\r\n          <div>\r\n            <h1 className=\"text-2xl font-black uppercase italic tracking-tight\">\r\n              {title}\r\n            </h1>\r\n            {subtitle && <p className=\"text-slate-400\">{subtitle}</p>}\r\n          </div>\r\n        </div>\r\n      </header>\r\n\r\n      <main className=\"mx-auto max-w-7xl px-6 py-8\">{children}</main>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default DashboardLayout"
+}

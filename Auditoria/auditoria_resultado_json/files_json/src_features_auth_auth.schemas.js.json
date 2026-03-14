@@ -1,0 +1,18 @@
+{
+  "path": "src/features/auth/auth.schemas.js",
+  "name": "auth.schemas.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 1172,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 42,
+    "imports": [],
+    "discovered_symbols": [
+      "validateRegisterForm"
+    ]
+  },
+  "content": "export function validateRegisterForm(formValues) {\r\n  const errors = {}\r\n\r\n  const nombre = formValues.nombre?.trim() || ''\r\n  const email = formValues.email?.trim().toLowerCase() || ''\r\n  const password = formValues.password?.trim() || ''\r\n  const carrera = formValues.carrera?.trim() || ''\r\n  const grupo = formValues.grupo?.trim() || ''\r\n  const turno = formValues.turno?.trim() || ''\r\n\r\n  if (!nombre) {\r\n    errors.nombre = 'El nombre es obligatorio'\r\n  } else if (nombre.length < 4) {\r\n    errors.nombre = 'El nombre debe tener al menos 4 caracteres'\r\n  }\r\n\r\n  if (!email) {\r\n    errors.email = 'El correo es obligatorio'\r\n  } else if (!/^\\S+@\\S+\\.\\S+$/.test(email)) {\r\n    errors.email = 'Correo electrónico no válido'\r\n  }\r\n\r\n  if (!password) {\r\n    errors.password = 'La contraseña es obligatoria'\r\n  } else if (password.length < 6) {\r\n    errors.password = 'La contraseña debe tener al menos 6 caracteres'\r\n  }\r\n\r\n  if (!carrera) {\r\n    errors.carrera = 'Debes seleccionar una carrera'\r\n  }\r\n\r\n  if (!grupo) {\r\n    errors.grupo = 'Debes seleccionar un grupo'\r\n  }\r\n\r\n  if (!turno) {\r\n    errors.turno = 'Debes seleccionar un turno'\r\n  }\r\n\r\n  return errors\r\n}"
+}

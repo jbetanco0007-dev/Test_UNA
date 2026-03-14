@@ -1,0 +1,23 @@
+{
+  "path": "src/components/ui/UnitSection.jsx",
+  "name": "UnitSection.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1028,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 33,
+    "imports": [
+      "./Card",
+      "./EncounterListCard",
+      "Card",
+      "EncounterListCard"
+    ],
+    "discovered_symbols": [
+      "UnitSection"
+    ]
+  },
+  "content": "import Card from './Card'\r\nimport EncounterListCard from './EncounterListCard'\r\n\r\nfunction UnitSection({ unit }) {\r\n  return (\r\n    <section className=\"space-y-5\">\r\n      <Card className=\"p-6\">\r\n        <div className=\"flex flex-col gap-3 md:flex-row md:items-start md:justify-between\">\r\n          <div>\r\n            <h2 className=\"text-2xl font-black italic tracking-tight text-white\">\r\n              {unit.title}\r\n            </h2>\r\n            <p className=\"mt-2 max-w-3xl text-slate-400\">\r\n              {unit.description}\r\n            </p>\r\n          </div>\r\n\r\n          <div className=\"rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-300\">\r\n            {unit.encounters.length} encuentros\r\n          </div>\r\n        </div>\r\n      </Card>\r\n\r\n      <div className=\"grid gap-5 lg:grid-cols-2\">\r\n        {unit.encounters.map((encounter) => (\r\n          <EncounterListCard key={encounter.id} encounter={encounter} />\r\n        ))}\r\n      </div>\r\n    </section>\r\n  )\r\n}\r\n\r\nexport default UnitSection"
+}

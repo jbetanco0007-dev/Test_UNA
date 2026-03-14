@@ -1,0 +1,23 @@
+{
+  "path": "src/layouts/AuthLayout.jsx",
+  "name": "AuthLayout.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1092,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 35,
+    "imports": [
+      "../components/ui/Card",
+      "Card",
+      "framer-motion",
+      "lucide-react"
+    ],
+    "discovered_symbols": [
+      "AuthLayout"
+    ]
+  },
+  "content": "import { motion } from 'framer-motion'\r\nimport { GraduationCap } from 'lucide-react'\r\nimport Card from '../components/ui/Card'\r\n\r\nfunction AuthLayout({ title, subtitle, children }) {\r\n  return (\r\n    <div className=\"min-h-screen bg-[#0a0c10] text-white flex items-center justify-center px-6\">\r\n      <motion.div\r\n        initial={{ opacity: 0, y: 24 }}\r\n        animate={{ opacity: 1, y: 0 }}\r\n        transition={{ duration: 0.4 }}\r\n        className=\"w-full max-w-xl\"\r\n      >\r\n        <Card className=\"p-8 md:p-10\">\r\n          <div className=\"mb-8 flex items-center gap-4\">\r\n            <div className=\"rounded-2xl bg-blue-600/10 p-4\">\r\n              <GraduationCap className=\"text-blue-500\" size={34} />\r\n            </div>\r\n\r\n            <div>\r\n              <h1 className=\"text-3xl font-black uppercase italic tracking-tight\">\r\n                {title}\r\n              </h1>\r\n              <p className=\"mt-1 text-slate-400\">{subtitle}</p>\r\n            </div>\r\n          </div>\r\n\r\n          {children}\r\n        </Card>\r\n      </motion.div>\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default AuthLayout"
+}

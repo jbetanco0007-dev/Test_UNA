@@ -1,0 +1,25 @@
+{
+  "path": "src/main.jsx",
+  "name": "main.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 437,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 16,
+    "imports": [
+      "./app/App",
+      "./features/auth/auth.context",
+      "App",
+      "React",
+      "ReactDOM",
+      "react",
+      "react-dom/client",
+      "react-router-dom"
+    ],
+    "discovered_symbols": []
+  },
+  "content": "import React from 'react'\nimport ReactDOM from 'react-dom/client'\nimport { BrowserRouter } from 'react-router-dom'\nimport App from './app/App'\nimport { AuthProvider } from './features/auth/auth.context'\nimport './styles/index.css'\n\nReactDOM.createRoot(document.getElementById('root')).render(\n  <React.StrictMode>\n    <AuthProvider>\n      <BrowserRouter>\n        <App />\n      </BrowserRouter>\n    </AuthProvider>\n  </React.StrictMode>\n)"
+}

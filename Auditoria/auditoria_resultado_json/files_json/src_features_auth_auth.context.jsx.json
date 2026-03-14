@@ -1,0 +1,23 @@
+{
+  "path": "src/features/auth/auth.context.jsx",
+  "name": "auth.context.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 2423,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 98,
+    "imports": [
+      "../../lib/supabase",
+      "./auth.service",
+      "react"
+    ],
+    "discovered_symbols": [
+      "AuthProvider",
+      "loadInitialSession"
+    ]
+  },
+  "content": "import { createContext, useCallback, useEffect, useMemo, useState } from 'react'\r\nimport { supabase } from '../../lib/supabase'\r\nimport { getProfile } from './auth.service'\r\n\r\nexport const AuthContext = createContext(null)\r\n\r\nexport function AuthProvider({ children }) {\r\n  const [session, setSession] = useState(null)\r\n  const [user, setUser] = useState(null)\r\n  const [profile, setProfile] = useState(null)\r\n  const [loading, setLoading] = useState(true)\r\n\r\n  const hydrateAuthState = useCallback(async (nextSession) => {\r\n    setSession(nextSession || null)\r\n\r\n    if (!nextSession?.user) {\r\n      setUser(null)\r\n      setProfile(null)\r\n      return\r\n    }\r\n\r\n    setUser(nextSession.user)\r\n\r\n    const profileData = await getProfile(nextSession.user.id)\r\n    setProfile(profileData || null)\r\n  }, [])\r\n\r\n  useEffect(() => {\r\n    let isActive = true\r\n\r\n    async function loadInitialSession() {\r\n      setLoading(true)\r\n\r\n      try {\r\n        const {\r\n          data: { session: initialSession },\r\n        } = await supabase.auth.getSession()\r\n\r\n        if (!isActive) return\r\n\r\n        await hydrateAuthState(initialSession)\r\n      } catch (error) {\r\n        console.error('Error cargando sesión:', error)\r\n\r\n        if (!isActive) return\r\n\r\n        setSession(null)\r\n        setUser(null)\r\n        setProfile(null)\r\n      } finally {\r\n        if (isActive) {\r\n          setLoading(false)\r\n        }\r\n      }\r\n    }\r\n\r\n    loadInitialSession()\r\n\r\n    const {\r\n      data: { subscription },\r\n    } = supabase.auth.onAuthStateChange((_event, nextSession) => {\r\n      Promise.resolve()\r\n        .then(() => hydrateAuthState(nextSession))\r\n        .catch((error) => {\r\n          console.error('Error en cambio de autenticación:', error)\r\n\r\n          if (!isActive) return\r\n\r\n          setSession(nextSession || null)\r\n          setUser(nextSession?.user || null)\r\n          setProfile(null)\r\n        })\r\n        .finally(() => {\r\n          if (isActive) {\r\n            setLoading(false)\r\n          }\r\n        })\r\n    })\r\n\r\n    return () => {\r\n      isActive = false\r\n      subscription.unsubscribe()\r\n    }\r\n  }, [hydrateAuthState])\r\n\r\n  const value = useMemo(\r\n    () => ({\r\n      session,\r\n      user,\r\n      profile,\r\n      loading,\r\n      isAuthenticated: Boolean(session?.user),\r\n    }),\r\n    [session, user, profile, loading]\r\n  )\r\n\r\n  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>\r\n}"
+}

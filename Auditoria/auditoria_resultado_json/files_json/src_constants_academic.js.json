@@ -1,0 +1,16 @@
+{
+  "path": "src/constants/academic.js",
+  "name": "academic.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 738,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 22,
+    "imports": [],
+    "discovered_symbols": []
+  },
+  "content": "export const CAREERS = [\r\n  { value: 'ING. AGRONOMICA', label: 'ING. AGRONÓMICA' },\r\n  { value: 'ING. ZOOTECNIA', label: 'ING. ZOOTECNIA' },\r\n  { value: 'ING. AGROINDUSTRIAL', label: 'ING. AGROINDUSTRIAL' },\r\n  { value: 'MED. VETERINARIA', label: 'MED. VETERINARIA' },\r\n  { value: 'ING. FORESTAL', label: 'ING. FORESTAL' },\r\n  { value: 'AGRONEGOCIOS', label: 'AGRONEGOCIOS' },\r\n]\r\n\r\nexport const GROUPS = [\r\n  { value: 'G1', label: 'G1' },\r\n  { value: 'G2', label: 'G2' },\r\n  { value: 'G3', label: 'G3' },\r\n  { value: 'G4', label: 'G4' },\r\n  { value: 'G5', label: 'G5' },\r\n]\r\n\r\nexport const SHIFTS = [\r\n  { value: 'diario', label: 'Diario' },\r\n  { value: 'sabatino', label: 'Sabatino' },\r\n  { value: 'dominical', label: 'Dominical' },\r\n]"
+}

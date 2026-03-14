@@ -1,0 +1,18 @@
+{
+  "path": "src/components/ui/EncounterStatusBadge.jsx",
+  "name": "EncounterStatusBadge.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 419,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 15,
+    "imports": [],
+    "discovered_symbols": [
+      "EncounterStatusBadge"
+    ]
+  },
+  "content": "function EncounterStatusBadge({ enabled }) {\r\n  return (\r\n    <span\r\n      className={`rounded-full px-3 py-1 text-xs font-semibold ${\r\n        enabled\r\n          ? 'border border-green-500/30 bg-green-500/10 text-green-300'\r\n          : 'border border-slate-700 bg-slate-900 text-slate-400'\r\n      }`}\r\n    >\r\n      {enabled ? 'Disponible' : 'Próximamente'}\r\n    </span>\r\n  )\r\n}\r\n\r\nexport default EncounterStatusBadge"
+}

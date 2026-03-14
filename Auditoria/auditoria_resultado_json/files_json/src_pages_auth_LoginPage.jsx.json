@@ -1,0 +1,34 @@
+{
+  "path": "src/pages/auth/LoginPage.jsx",
+  "name": "LoginPage.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 4689,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 180,
+    "imports": [
+      "../../components/ui/Button",
+      "../../components/ui/Input",
+      "../../features/auth/auth.service",
+      "../../layouts/AuthLayout",
+      "AuthLayout",
+      "Button",
+      "Input",
+      "react",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "LoginPage",
+      "handleChange",
+      "handleSubmit",
+      "normalizeEmail",
+      "resolveHomeRouteByRole",
+      "resolveLoginErrorMessage",
+      "validateLoginForm"
+    ]
+  },
+  "content": "import { useState } from 'react'\r\nimport { Link, useNavigate } from 'react-router-dom'\r\nimport AuthLayout from '../../layouts/AuthLayout'\r\nimport Input from '../../components/ui/Input'\r\nimport Button from '../../components/ui/Button'\r\nimport { signIn, getProfile } from '../../features/auth/auth.service'\r\n\r\nconst INITIAL_FORM = {\r\n  email: '',\r\n  password: '',\r\n}\r\n\r\nconst EMAIL_REGEX = /^\\S+@\\S+\\.\\S+$/\r\n\r\nfunction normalizeEmail(email) {\r\n  return String(email || '').trim().toLowerCase()\r\n}\r\n\r\nfunction validateLoginForm(values) {\r\n  const errors = {}\r\n\r\n  const email = normalizeEmail(values.email)\r\n  const password = String(values.password || '')\r\n\r\n  if (!email) {\r\n    errors.email = 'El correo es obligatorio'\r\n  } else if (!EMAIL_REGEX.test(email)) {\r\n    errors.email = 'Correo electrónico no válido'\r\n  }\r\n\r\n  if (!password.trim()) {\r\n    errors.password = 'La contraseña es obligatoria'\r\n  }\r\n\r\n  return errors\r\n}\r\n\r\nfunction resolveHomeRouteByRole(role) {\r\n  if (role === 'admin' || role === 'teacher') {\r\n    return '/admin'\r\n  }\r\n\r\n  return '/student'\r\n}\r\n\r\nfunction resolveLoginErrorMessage(error) {\r\n  const rawMessage = String(error?.message || '').toLowerCase()\r\n\r\n  if (\r\n    rawMessage.includes('invalid login credentials') ||\r\n    rawMessage.includes('invalid credentials')\r\n  ) {\r\n    return 'Correo o contraseña incorrectos'\r\n  }\r\n\r\n  if (rawMessage.includes('email not confirmed')) {\r\n    return 'Debes confirmar tu correo antes de iniciar sesión'\r\n  }\r\n\r\n  if (rawMessage.includes('too many requests')) {\r\n    return 'Demasiados intentos. Intenta nuevamente en unos minutos'\r\n  }\r\n\r\n  return error?.message || 'No se pudo iniciar sesión'\r\n}\r\n\r\nfunction LoginPage() {\r\n  const navigate = useNavigate()\r\n\r\n  const [formValues, setFormValues] = useState(INITIAL_FORM)\r\n  const [formErrors, setFormErrors] = useState({})\r\n  const [submitError, setSubmitError] = useState('')\r\n  const [isSubmitting, setIsSubmitting] = useState(false)\r\n\r\n  function handleChange(event) {\r\n    const { name, value } = event.target\r\n\r\n    setFormValues((current) => ({\r\n      ...current,\r\n      [name]: value,\r\n    }))\r\n\r\n    setFormErrors((current) => ({\r\n      ...current,\r\n      [name]: '',\r\n    }))\r\n\r\n    setSubmitError('')\r\n  }\r\n\r\n  async function handleSubmit(event) {\r\n    event.preventDefault()\r\n\r\n    setSubmitError('')\r\n\r\n    const validationErrors = validateLoginForm(formValues)\r\n\r\n    if (Object.keys(validationErrors).length > 0) {\r\n      setFormErrors(validationErrors)\r\n      return\r\n    }\r\n\r\n    setIsSubmitting(true)\r\n\r\n    try {\r\n      const email = normalizeEmail(formValues.email)\r\n      const password = formValues.password\r\n\r\n      const authData = await signIn(email, password)\r\n      const userId = authData?.user?.id\r\n\r\n      if (!userId) {\r\n        throw new Error('No se pudo obtener el usuario autenticado')\r\n      }\r\n\r\n      const profile = await getProfile(userId)\r\n\r\n      if (!profile) {\r\n        throw new Error('No se encontró el perfil del usuario')\r\n      }\r\n\r\n      const nextRoute = resolveHomeRouteByRole(profile.rol)\r\n      navigate(nextRoute, { replace: true })\r\n    } catch (error) {\r\n      setSubmitError(resolveLoginErrorMessage(error))\r\n    } finally {\r\n      setIsSubmitting(false)\r\n    }\r\n  }\r\n\r\n  return (\r\n    <AuthLayout\r\n      title=\"Iniciar sesión\"\r\n      subtitle=\"Bienvenido a UNA Digital\"\r\n    >\r\n      <form className=\"space-y-5\" onSubmit={handleSubmit} noValidate>\r\n        <Input\r\n          label=\"Correo electrónico\"\r\n          name=\"email\"\r\n          type=\"email\"\r\n          placeholder=\"ejemplo@correo.com\"\r\n          value={formValues.email}\r\n          onChange={handleChange}\r\n          error={formErrors.email}\r\n          autoComplete=\"email\"\r\n        />\r\n\r\n        <Input\r\n          label=\"Contraseña\"\r\n          name=\"password\"\r\n          type=\"password\"\r\n          placeholder=\"********\"\r\n          value={formValues.password}\r\n          onChange={handleChange}\r\n          error={formErrors.password}\r\n          autoComplete=\"current-password\"\r\n        />\r\n\r\n        {submitError && (\r\n          <div className=\"rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300\">\r\n            {submitError}\r\n          </div>\r\n        )}\r\n\r\n        <Button className=\"w-full\" type=\"submit\" disabled={isSubmitting}>\r\n          {isSubmitting ? 'Entrando...' : 'Entrar'}\r\n        </Button>\r\n\r\n        <p className=\"text-center text-sm text-slate-400\">\r\n          ¿No tienes cuenta?{' '}\r\n          <Link to=\"/register\" className=\"text-blue-400 hover:text-blue-300\">\r\n            Regístrate\r\n          </Link>\r\n        </p>\r\n      </form>\r\n    </AuthLayout>\r\n  )\r\n}\r\n\r\nexport default LoginPage"
+}

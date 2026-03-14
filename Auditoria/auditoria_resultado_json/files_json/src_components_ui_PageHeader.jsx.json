@@ -1,0 +1,18 @@
+{
+  "path": "src/components/ui/PageHeader.jsx",
+  "name": "PageHeader.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 321,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 13,
+    "imports": [],
+    "discovered_symbols": [
+      "PageHeader"
+    ]
+  },
+  "content": "function PageHeader({ title, subtitle }) {\r\n  return (\r\n    <div className=\"mb-8\">\r\n      <h1 className=\"text-4xl font-black uppercase italic tracking-tight text-white\">\r\n        {title}\r\n      </h1>\r\n\r\n      {subtitle && <p className=\"mt-2 text-slate-400\">{subtitle}</p>}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default PageHeader"
+}

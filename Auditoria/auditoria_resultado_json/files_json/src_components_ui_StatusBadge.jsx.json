@@ -1,0 +1,16 @@
+{
+  "path": "src/components/ui/StatusBadge.jsx",
+  "name": "StatusBadge.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 0,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 0,
+    "imports": [],
+    "discovered_symbols": []
+  },
+  "content": ""
+}

@@ -1,0 +1,18 @@
+{
+  "path": "src/lib/supabase.js",
+  "name": "supabase.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 389,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 12,
+    "imports": [
+      "@supabase/supabase-js"
+    ],
+    "discovered_symbols": []
+  },
+  "content": "import { createClient } from '@supabase/supabase-js'\r\n\r\nconst supabaseUrl = import.meta.env.VITE_SUPABASE_URL\r\nconst supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY\r\n\r\nif (!supabaseUrl || !supabaseAnonKey) {\r\n  throw new Error(\r\n    'Faltan las variables de entorno de Supabase. Revisa tu archivo .env'\r\n  )\r\n}\r\n\r\nexport const supabase = createClient(supabaseUrl, supabaseAnonKey)"
+}

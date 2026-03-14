@@ -1,0 +1,22 @@
+{
+  "path": "vite.config.js",
+  "name": "vite.config.js",
+  "extension": ".js",
+  "language": "javascript",
+  "size_bytes": 191,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript",
+    "lines": 7,
+    "imports": [
+      "@tailwindcss/vite",
+      "@vitejs/plugin-react",
+      "react",
+      "tailwindcss",
+      "vite"
+    ],
+    "discovered_symbols": []
+  },
+  "content": "import { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport tailwindcss from '@tailwindcss/vite'\n\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n})"
+}

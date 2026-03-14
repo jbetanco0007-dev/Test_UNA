@@ -1,0 +1,34 @@
+{
+  "path": "src/pages/auth/RegisterPage.jsx",
+  "name": "RegisterPage.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 4819,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 177,
+    "imports": [
+      "../../components/ui/Button",
+      "../../components/ui/Input",
+      "../../components/ui/Select",
+      "../../constants/academic",
+      "../../features/auth/auth.schemas",
+      "../../features/auth/auth.service",
+      "../../layouts/AuthLayout",
+      "AuthLayout",
+      "Button",
+      "Input",
+      "Select",
+      "react",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "RegisterPage",
+      "handleChange",
+      "handleSubmit"
+    ]
+  },
+  "content": "import { useState } from 'react'\r\nimport { Link, useNavigate } from 'react-router-dom'\r\nimport AuthLayout from '../../layouts/AuthLayout'\r\nimport Input from '../../components/ui/Input'\r\nimport Select from '../../components/ui/Select'\r\nimport Button from '../../components/ui/Button'\r\nimport { CAREERS, GROUPS } from '../../constants/academic'\r\nimport { validateRegisterForm } from '../../features/auth/auth.schemas'\r\nimport { signUp } from '../../features/auth/auth.service'\r\n\r\nconst SHIFTS = [\r\n  { value: 'diario', label: 'Diario' },\r\n  { value: 'sabatino', label: 'Sabatino' },\r\n  { value: 'dominical', label: 'Dominical' },\r\n]\r\n\r\nconst INITIAL_FORM = {\r\n  nombre: '',\r\n  email: '',\r\n  password: '',\r\n  carrera: '',\r\n  grupo: '',\r\n  turno: '',\r\n}\r\n\r\nfunction RegisterPage() {\r\n  const navigate = useNavigate()\r\n\r\n  const [formValues, setFormValues] = useState(INITIAL_FORM)\r\n  const [formErrors, setFormErrors] = useState({})\r\n  const [submitError, setSubmitError] = useState('')\r\n  const [successMessage, setSuccessMessage] = useState('')\r\n  const [isSubmitting, setIsSubmitting] = useState(false)\r\n\r\n  function handleChange(event) {\r\n    const { name, value } = event.target\r\n\r\n    setFormValues((current) => ({\r\n      ...current,\r\n      [name]: value,\r\n    }))\r\n\r\n    setFormErrors((current) => ({\r\n      ...current,\r\n      [name]: '',\r\n    }))\r\n\r\n    setSubmitError('')\r\n  }\r\n\r\n  async function handleSubmit(event) {\r\n    event.preventDefault()\r\n\r\n    setSubmitError('')\r\n    setSuccessMessage('')\r\n\r\n    const validationErrors = validateRegisterForm(formValues)\r\n\r\n    if (Object.keys(validationErrors).length > 0) {\r\n      setFormErrors(validationErrors)\r\n      return\r\n    }\r\n\r\n    setIsSubmitting(true)\r\n\r\n    try {\r\n      await signUp(formValues.email, formValues.password, {\r\n        nombre: formValues.nombre.trim().toUpperCase(),\r\n        carrera: formValues.carrera,\r\n        grupo: formValues.grupo,\r\n        turno: formValues.turno,\r\n      })\r\n\r\n      setSuccessMessage(\r\n        'Cuenta creada correctamente. Ahora te llevaremos al inicio de sesión.'\r\n      )\r\n\r\n      setFormValues(INITIAL_FORM)\r\n      setFormErrors({})\r\n\r\n      setTimeout(() => {\r\n        navigate('/login')\r\n      }, 1500)\r\n    } catch (error) {\r\n      setSubmitError(error.message || 'No se pudo completar el registro')\r\n    } finally {\r\n      setIsSubmitting(false)\r\n    }\r\n  }\r\n\r\n  return (\r\n    <AuthLayout title=\"Registro\" subtitle=\"Crea tu cuenta de estudiante\">\r\n      <form className=\"space-y-5\" onSubmit={handleSubmit}>\r\n        <Input\r\n          label=\"Nombre completo\"\r\n          name=\"nombre\"\r\n          placeholder=\"Tu nombre completo\"\r\n          value={formValues.nombre}\r\n          onChange={handleChange}\r\n          error={formErrors.nombre}\r\n        />\r\n\r\n        <Input\r\n          label=\"Correo electrónico\"\r\n          name=\"email\"\r\n          type=\"email\"\r\n          placeholder=\"ejemplo@correo.com\"\r\n          value={formValues.email}\r\n          onChange={handleChange}\r\n          error={formErrors.email}\r\n        />\r\n\r\n        <Input\r\n          label=\"Contraseña\"\r\n          name=\"password\"\r\n          type=\"password\"\r\n          placeholder=\"********\"\r\n          value={formValues.password}\r\n          onChange={handleChange}\r\n          error={formErrors.password}\r\n        />\r\n\r\n        <Select\r\n          label=\"Carrera\"\r\n          name=\"carrera\"\r\n          options={CAREERS}\r\n          value={formValues.carrera}\r\n          onChange={handleChange}\r\n          error={formErrors.carrera}\r\n        />\r\n\r\n        <Select\r\n          label=\"Grupo\"\r\n          name=\"grupo\"\r\n          options={GROUPS}\r\n          value={formValues.grupo}\r\n          onChange={handleChange}\r\n          error={formErrors.grupo}\r\n        />\r\n\r\n        <Select\r\n          label=\"Turno\"\r\n          name=\"turno\"\r\n          options={SHIFTS}\r\n          value={formValues.turno}\r\n          onChange={handleChange}\r\n          error={formErrors.turno}\r\n        />\r\n\r\n        {submitError && (\r\n          <div className=\"rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300\">\r\n            {submitError}\r\n          </div>\r\n        )}\r\n\r\n        {successMessage && (\r\n          <div className=\"rounded-2xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-300\">\r\n            {successMessage}\r\n          </div>\r\n        )}\r\n\r\n        <Button className=\"w-full\" type=\"submit\" disabled={isSubmitting}>\r\n          {isSubmitting ? 'Creando cuenta...' : 'Crear cuenta'}\r\n        </Button>\r\n\r\n        <p className=\"text-center text-sm text-slate-400\">\r\n          ¿Ya tienes cuenta?{' '}\r\n          <Link to=\"/login\" className=\"text-blue-400 hover:text-blue-300\">\r\n            Inicia sesión\r\n          </Link>\r\n        </p>\r\n      </form>\r\n    </AuthLayout>\r\n  )\r\n}\r\n\r\nexport default RegisterPage"
+}

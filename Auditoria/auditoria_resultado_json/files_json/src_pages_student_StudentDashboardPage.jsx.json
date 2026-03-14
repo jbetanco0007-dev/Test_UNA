@@ -1,0 +1,34 @@
+{
+  "path": "src/pages/student/StudentDashboardPage.jsx",
+  "name": "StudentDashboardPage.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 4113,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 133,
+    "imports": [
+      "../../components/ui/Card",
+      "../../components/ui/LogoutButton",
+      "../../components/ui/PageHeader",
+      "../../components/ui/UnitCard",
+      "../../constants/moduleStructure",
+      "../../features/auth/auth.hooks",
+      "../../features/students/students.service",
+      "../../layouts/DashboardLayout",
+      "Card",
+      "DashboardLayout",
+      "LogoutButton",
+      "PageHeader",
+      "UnitCard",
+      "react"
+    ],
+    "discovered_symbols": [
+      "StudentDashboardPage",
+      "loadDashboard"
+    ]
+  },
+  "content": "import { useEffect, useState } from 'react'\r\nimport DashboardLayout from '../../layouts/DashboardLayout'\r\nimport Card from '../../components/ui/Card'\r\nimport PageHeader from '../../components/ui/PageHeader'\r\nimport LogoutButton from '../../components/ui/LogoutButton'\r\nimport UnitCard from '../../components/ui/UnitCard'\r\nimport { useAuth } from '../../features/auth/auth.hooks'\r\nimport { getStudentDashboardData } from '../../features/students/students.service'\r\nimport { MODULE_INFO } from '../../constants/moduleStructure'\r\n\r\nfunction StudentDashboardPage() {\r\n  const { profile } = useAuth()\r\n\r\n  const [dashboardData, setDashboardData] = useState({\r\n    summary: null,\r\n    units: [],\r\n  })\r\n  const [loading, setLoading] = useState(true)\r\n  const [error, setError] = useState('')\r\n\r\n  useEffect(() => {\r\n    let isMounted = true\r\n\r\n    async function loadDashboard() {\r\n      setLoading(true)\r\n      setError('')\r\n\r\n      try {\r\n        const data = await getStudentDashboardData()\r\n\r\n        if (!isMounted) return\r\n\r\n        setDashboardData({\r\n          summary: data.summary,\r\n          units: data.units,\r\n        })\r\n      } catch (err) {\r\n        if (!isMounted) return\r\n        setError(err.message || 'No se pudo cargar el panel del estudiante')\r\n      } finally {\r\n        if (isMounted) {\r\n          setLoading(false)\r\n        }\r\n      }\r\n    }\r\n\r\n    loadDashboard()\r\n\r\n    return () => {\r\n      isMounted = false\r\n    }\r\n  }, [])\r\n\r\n  const totalUnits = dashboardData.units.length\r\n  const totalEncounters = dashboardData.units.reduce(\r\n    (accumulator, unit) => accumulator + unit.encounters.length,\r\n    0\r\n  )\r\n\r\n  return (\r\n    <DashboardLayout\r\n      title={MODULE_INFO.name}\r\n      subtitle={`Código ${MODULE_INFO.code} · ${totalUnits} unidades · ${totalEncounters} encuentros`}\r\n    >\r\n      <div className=\"mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between\">\r\n        <PageHeader\r\n          title=\"Panel del estudiante\"\r\n          subtitle=\"Explora el módulo por unidades, encuentros, materiales, prácticas, tests y entregas.\"\r\n        />\r\n        <LogoutButton />\r\n      </div>\r\n\r\n      <div className=\"mb-8 grid gap-6 lg:grid-cols-4\">\r\n        <Card className=\"p-6\">\r\n          <h3 className=\"text-sm font-bold uppercase tracking-wide text-slate-400\">\r\n            Estudiante\r\n          </h3>\r\n          <p className=\"mt-2 text-lg font-bold text-white\">\r\n            {profile?.nombre || 'Sin nombre'}\r\n          </p>\r\n        </Card>\r\n\r\n        <Card className=\"p-6\">\r\n          <h3 className=\"text-sm font-bold uppercase tracking-wide text-slate-400\">\r\n            Carrera\r\n          </h3>\r\n          <p className=\"mt-2 text-lg font-bold text-white\">\r\n            {profile?.carrera || 'Sin carrera'}\r\n          </p>\r\n        </Card>\r\n\r\n        <Card className=\"p-6\">\r\n          <h3 className=\"text-sm font-bold uppercase tracking-wide text-slate-400\">\r\n            Grupo\r\n          </h3>\r\n          <p className=\"mt-2 text-lg font-bold text-white\">\r\n            {profile?.grupo || 'Sin grupo'}\r\n            {profile?.turno ? ` · ${profile.turno}` : ''}\r\n          </p>\r\n        </Card>\r\n\r\n        <Card className=\"p-6\">\r\n          <h3 className=\"text-sm font-bold uppercase tracking-wide text-slate-400\">\r\n            Progreso general\r\n          </h3>\r\n          <p className=\"mt-2 text-lg font-bold text-white\">\r\n            {dashboardData.summary?.avg_progress_percent ?? 0}%\r\n          </p>\r\n        </Card>\r\n      </div>\r\n\r\n      {error && (\r\n        <div className=\"mb-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300\">\r\n          {error}\r\n        </div>\r\n      )}\r\n\r\n      {loading ? (\r\n        <div className=\"rounded-3xl border border-slate-800 bg-[#11141b] p-8 text-slate-300\">\r\n          Cargando panel académico...\r\n        </div>\r\n      ) : (\r\n        <div className=\"grid gap-8 xl:grid-cols-2\">\r\n          {dashboardData.units.map((unit) => (\r\n            <UnitCard key={unit.id} unit={unit} />\r\n          ))}\r\n        </div>\r\n      )}\r\n    </DashboardLayout>\r\n  )\r\n}\r\n\r\nexport default StudentDashboardPage"
+}

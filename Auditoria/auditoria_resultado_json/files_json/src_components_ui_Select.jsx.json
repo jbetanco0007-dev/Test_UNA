@@ -1,0 +1,18 @@
+{
+  "path": "src/components/ui/Select.jsx",
+  "name": "Select.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 1031,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 40,
+    "imports": [],
+    "discovered_symbols": [
+      "Select"
+    ]
+  },
+  "content": "function Select({\r\n  label,\r\n  error,\r\n  options = [],\r\n  placeholder = 'Selecciona una opción',\r\n  className = '',\r\n  ...props\r\n}) {\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      {label && (\r\n        <label className=\"block text-sm font-medium text-slate-300\">\r\n          {label}\r\n        </label>\r\n      )}\r\n\r\n      <select\r\n        className={`w-full rounded-2xl border border-slate-700 bg-[#0a0c10] px-4 py-3 text-white outline-none transition focus:border-blue-500 ${className}`}\r\n        {...props}\r\n      >\r\n        <option value=\"\">{placeholder}</option>\r\n\r\n        {options.map((option) => {\r\n          const value = typeof option === 'string' ? option : option.value\r\n          const label = typeof option === 'string' ? option : option.label\r\n\r\n          return (\r\n            <option key={value} value={value}>\r\n              {label}\r\n            </option>\r\n          )\r\n        })}\r\n      </select>\r\n\r\n      {error && <p className=\"text-sm text-red-400\">{error}</p>}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default Select"
+}

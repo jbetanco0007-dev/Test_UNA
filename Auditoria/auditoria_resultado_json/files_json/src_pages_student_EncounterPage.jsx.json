@@ -1,0 +1,32 @@
+{
+  "path": "src/pages/student/EncounterPage.jsx",
+  "name": "EncounterPage.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 5360,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 169,
+    "imports": [
+      "../../components/ui/Button",
+      "../../components/ui/Card",
+      "../../features/resources/resources.service",
+      "../../layouts/DashboardLayout",
+      "Button",
+      "Card",
+      "DashboardLayout",
+      "react",
+      "react-router-dom"
+    ],
+    "discovered_symbols": [
+      "EncounterPage",
+      "getResourceIcon",
+      "getResourceTypeLabel",
+      "loadResources",
+      "resolveResourceHref"
+    ]
+  },
+  "content": "import { useEffect, useState } from 'react'\r\nimport { Link, useParams } from 'react-router-dom'\r\nimport {\r\n  ArrowLeft,\r\n  ExternalLink,\r\n  FileText,\r\n  FolderOpen,\r\n  Link2,\r\n  PlayCircle,\r\n} from 'lucide-react'\r\nimport DashboardLayout from '../../layouts/DashboardLayout'\r\nimport Card from '../../components/ui/Card'\r\nimport Button from '../../components/ui/Button'\r\nimport { getEncounterResources } from '../../features/resources/resources.service'\r\n\r\nfunction getResourceIcon(resourceType) {\r\n  if (resourceType === 'video') return <PlayCircle size={18} />\r\n  if (resourceType === 'link') return <Link2 size={18} />\r\n  if (resourceType === 'pdf') return <FileText size={18} />\r\n  if (resourceType === 'document') return <FileText size={18} />\r\n  if (resourceType === 'practice_guide') return <FolderOpen size={18} />\r\n  if (resourceType === 'form') return <FileText size={18} />\r\n  return <FileText size={18} />\r\n}\r\n\r\nfunction getResourceTypeLabel(resourceType) {\r\n  if (resourceType === 'video') return 'Video'\r\n  if (resourceType === 'link') return 'Enlace'\r\n  if (resourceType === 'pdf') return 'PDF'\r\n  if (resourceType === 'document') return 'Documento'\r\n  if (resourceType === 'practice_guide') return 'Guía de práctica'\r\n  if (resourceType === 'form') return 'Formulario'\r\n  return 'Recurso'\r\n}\r\n\r\nfunction resolveResourceHref(resource) {\r\n  if (resource.resource_url) return resource.resource_url\r\n  if (resource.file_path) return resource.file_path\r\n  return null\r\n}\r\n\r\nfunction EncounterPage() {\r\n  const { encounterId } = useParams()\r\n\r\n  const [resources, setResources] = useState([])\r\n  const [loading, setLoading] = useState(true)\r\n  const [error, setError] = useState('')\r\n\r\n  useEffect(() => {\r\n    let isMounted = true\r\n\r\n    async function loadResources() {\r\n      setLoading(true)\r\n      setError('')\r\n\r\n      try {\r\n        const data = await getEncounterResources(encounterId)\r\n\r\n        if (!isMounted) return\r\n\r\n        setResources(Array.isArray(data) ? data : [])\r\n      } catch (err) {\r\n        if (!isMounted) return\r\n        setError(err.message || 'No se pudieron cargar los recursos')\r\n      } finally {\r\n        if (isMounted) {\r\n          setLoading(false)\r\n        }\r\n      }\r\n    }\r\n\r\n    loadResources()\r\n\r\n    return () => {\r\n      isMounted = false\r\n    }\r\n  }, [encounterId])\r\n\r\n  return (\r\n    <DashboardLayout\r\n      title={`Encuentro ${encounterId}`}\r\n      subtitle=\"Materiales y actividades del encuentro\"\r\n    >\r\n      <div className=\"mb-6 flex items-center justify-between gap-3\">\r\n        <Link to=\"/student\">\r\n          <Button variant=\"ghost\" className=\"gap-2\">\r\n            <ArrowLeft size={16} />\r\n            Volver al panel\r\n          </Button>\r\n        </Link>\r\n\r\n        <Link to={`/practice/${encounterId}`}>\r\n          <Button variant=\"secondary\">Ir a práctica</Button>\r\n        </Link>\r\n      </div>\r\n\r\n      {loading && (\r\n        <Card className=\"p-6\">\r\n          <p className=\"text-slate-300\">Cargando recursos...</p>\r\n        </Card>\r\n      )}\r\n\r\n      {!loading && error && (\r\n        <Card className=\"border border-red-500/30 bg-red-500/10 p-6\">\r\n          <p className=\"text-red-300\">{error}</p>\r\n        </Card>\r\n      )}\r\n\r\n      {!loading && !error && resources.length === 0 && (\r\n        <Card className=\"p-6\">\r\n          <p className=\"text-slate-300\">\r\n            Este encuentro todavía no tiene recursos publicados.\r\n          </p>\r\n        </Card>\r\n      )}\r\n\r\n      {!loading && !error && resources.length > 0 && (\r\n        <div className=\"grid gap-6 md:grid-cols-2 lg:grid-cols-3\">\r\n          {resources.map((resource) => {\r\n            const href = resolveResourceHref(resource)\r\n\r\n            return (\r\n              <Card key={resource.resource_id || resource.id} className=\"p-6\">\r\n                <div className=\"flex items-start justify-between gap-3\">\r\n                  <div className=\"rounded-2xl border border-slate-700 bg-slate-900 p-3 text-blue-400\">\r\n                    {getResourceIcon(resource.resource_type)}\r\n                  </div>\r\n\r\n                  <span className=\"rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300\">\r\n                    {getResourceTypeLabel(resource.resource_type)}\r\n                  </span>\r\n                </div>\r\n\r\n                <h3 className=\"mt-4 text-lg font-bold text-white\">\r\n                  {resource.title}\r\n                </h3>\r\n\r\n                <p className=\"mt-2 text-sm leading-6 text-slate-400\">\r\n                  {resource.description || 'Sin descripción disponible'}\r\n                </p>\r\n\r\n                <div className=\"mt-5\">\r\n                  {href ? (\r\n                    <a\r\n                      href={href}\r\n                      target=\"_blank\"\r\n                      rel=\"noreferrer\"\r\n                    >\r\n                      <Button className=\"w-full gap-2\">\r\n                        <ExternalLink size={16} />\r\n                        Abrir recurso\r\n                      </Button>\r\n                    </a>\r\n                  ) : (\r\n                    <Button className=\"w-full\" disabled>\r\n                      Recurso no disponible\r\n                    </Button>\r\n                  )}\r\n                </div>\r\n              </Card>\r\n            )\r\n          })}\r\n        </div>\r\n      )}\r\n    </DashboardLayout>\r\n  )\r\n}\r\n\r\nexport default EncounterPage"
+}

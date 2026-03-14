@@ -1,0 +1,18 @@
+{
+  "path": "src/components/ui/Card.jsx",
+  "name": "Card.jsx",
+  "extension": ".jsx",
+  "language": "javascript-react",
+  "size_bytes": 229,
+  "is_text": true,
+  "content_truncated": false,
+  "analysis": {
+    "language": "javascript-react",
+    "lines": 11,
+    "imports": [],
+    "discovered_symbols": [
+      "Card"
+    ]
+  },
+  "content": "function Card({ children, className = '' }) {\r\n  return (\r\n    <div\r\n      className={`rounded-3xl border border-slate-800 bg-[#11141b] shadow-2xl ${className}`}\r\n    >\r\n      {children}\r\n    </div>\r\n  )\r\n}\r\n\r\nexport default Card"
+}
